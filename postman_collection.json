@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "BoloForms Signature Injection API",
+    "description": "API tests for the Signature Injection Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Upload PDF",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "pdf",
+              "type": "file",
+              "src": "{{pdf_path}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pdfs/upload",
+          "host": ["{{base_url}}"],
+          "path": ["api", "pdfs", "upload"]
+        },
+        "description": "Upload a PDF file and get its ID and hash"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get PDF Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdfs/{{pdf_id}}/info",
+          "host": ["{{base_url}}"],
+          "path": ["api", "pdfs", "{{pdf_id}}", "info"]
+        },
+        "description": "Get information about an uploaded PDF"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get PDF (Download)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdfs/{{pdf_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "pdfs", "{{pdf_id}}"]
+        },
+        "description": "Download the PDF file"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Sign PDF - Single Text Field",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pdfId\": \"{{pdf_id}}\",\n  \"fields\": [\n    {\n      \"type\": \"text\",\n      \"value\": \"John Doe\",\n      \"coordinates\": {\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 200,\n        \"height\": 50,\n        \"page\": 1\n      }\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/signatures/sign-pdf",
+          "host": ["{{base_url}}"],
+          "path": ["api", "signatures", "sign-pdf"]
+        },
+        "description": "Sign a PDF with a single text field"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Sign PDF - Multiple Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pdfId\": \"{{pdf_id}}\",\n  \"fields\": [\n    {\n      \"type\": \"text\",\n      \"value\": \"Jane Smith\",\n      \"coordinates\": {\n        \"x\": 100,\n        \"y\": 150,\n        \"width\": 200,\n        \"height\": 50,\n        \"page\": 1\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"value\": \"2024-12-15\",\n      \"coordinates\": {\n        \"x\": 350,\n        \"y\": 150,\n        \"width\": 150,\n        \"height\": 50,\n        \"page\": 1\n      }\n    },\n    {\n      \"type\": \"radio\",\n      \"value\": \"\",\n      \"coordinates\": {\n        \"x\": 100,\n        \"y\": 250,\n        \"width\": 40,\n        \"height\": 40,\n        \"page\": 1\n      },\n      \"metadata\": {\n        \"checked\": true\n      }\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/signatures/sign-pdf",
+          "host": ["{{base_url}}"],
+          "path": ["api", "signatures", "sign-pdf"]
+        },
+        "description": "Sign a PDF with multiple fields (text, date, radio)"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Get Signature Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/signatures/{{signature_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "signatures", "{{signature_id}}"]
+        },
+        "description": "Get details of a specific signature including hashes"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Get Audit History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/signatures/history/{{pdf_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "signatures", "history", "{{pdf_id}}"]
+        },
+        "description": "Get audit trail for a PDF (all signatures)"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "pdf_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "signature_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pdf_path",
+      "value": "/path/to/test-sample.pdf",
+      "type": "string"
+    }
+  ]
+}
